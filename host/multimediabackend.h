@@ -101,14 +101,20 @@ public:
     virtual void cleanupCamera();
 
     // Format and frame rate handling
-    virtual QList<int> getSupportedFrameRates(const QCameraFormat& format) const;
-    virtual bool isFrameRateSupported(const QCameraFormat& format, int frameRate) const;
+    virtual QList<int> getSupportedFrameRates(const QCameraFormat& format) const;    virtual bool isFrameRateSupported(const QCameraFormat& format, int frameRate) const;
     virtual int getOptimalFrameRate(const QCameraFormat& format, int desiredFrameRate) const;
     virtual void validateCameraFormat(const QCameraFormat& format) const;
     virtual QCameraFormat selectOptimalFormat(const QList<QCameraFormat>& formats, 
                                             const QSize& resolution, 
                                             int desiredFrameRate,
                                             QVideoFrameFormat::PixelFormat pixelFormat) const;
+
+    // Mode the handler asked the device for. This is not necessarily the target's
+    // signal mode: FFmpeg's direct path opens the largest mode the device offers
+    // unless a mode is requested, so reporting the signal here would be wrong.
+    // Empty/invalid when the backend has not opened a capture yet.
+    virtual QSize captureResolution() const { return QSize(); }
+    virtual int captureFramerate() const { return 0; }
 
     // Error handling and recovery
     virtual void handleCameraError(int errorCode, const QString& errorString);
