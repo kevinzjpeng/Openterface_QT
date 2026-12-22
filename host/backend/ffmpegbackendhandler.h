@@ -130,6 +130,7 @@ public:
 
     QSize captureResolution() const override { return m_currentResolution; }
     int captureFramerate() const override;
+    QString currentDevicePath() const { return m_currentDevice; }
 public slots:
     void processFrame();
     bool isDirectCaptureRunning() const;
